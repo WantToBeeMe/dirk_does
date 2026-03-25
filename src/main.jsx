@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import ReactDOM from 'react-dom/client'
+import Sphere from './Sphere'
 import './index.css'
 
 function Grid() {
@@ -14,7 +15,7 @@ function Grid() {
     const staticCanvas = document.createElement('canvas')
     const sCtx = staticCanvas.getContext('2d')
 
-    const TARGET_CELL = 80   // desired cell size — actual size snaps to fit W exactly
+    const TARGET_CELL = 120   // desired cell size — actual size snaps to fit W exactly
     const PLUS_SIZE = 5
     const DOT_R = 1.2
     const COLOR = [200, 200, 200]
@@ -169,8 +170,9 @@ function Grid() {
   }, [])
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
+    <div style={{ position: 'relative', width: '100%', height: '100%', background: '#000000' }}>
+      <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', zIndex: 1 }} />
+      
       <div style={{
         position: 'absolute',
         inset: 0,
@@ -179,6 +181,7 @@ function Grid() {
         justifyContent: 'center',
         pointerEvents: 'none',
         userSelect: 'none',
+        zIndex: 2, // Crucial: rendered beneath Sphere so Sphere's backdrop-filter catches it
       }}>
         {/* Wrapper keeps both words on one line; shrinks as a unit only when they no longer fit */}
         <div style={{
@@ -206,6 +209,9 @@ function Grid() {
           }}>Does</span>
         </div>
       </div>
+
+      {/* Sphere rendered last so it sits on top and its backdrop-filter intercepts text and grid pixels! */}
+      <Sphere followMouse size={56} />
     </div>
   )
 }
