@@ -18,7 +18,7 @@ function Grid() {
     const PLUS_SIZE = 5
     const DOT_R = 1.2
     const COLOR = [200, 200, 200]
-    const MAX_ALPHA = 0.35
+    const MAX_ALPHA = 0.20
 
     // Per-dot animation data — generated once, reused every frame
     let dots = []
@@ -90,7 +90,7 @@ function Grid() {
       staticCanvas.height = H
 
       // Background
-      sCtx.fillStyle = '#080808'
+      sCtx.fillStyle = '#000000'
       sCtx.fillRect(0, 0, W, H)
 
       const cols = Math.ceil(W / CELL)
@@ -168,7 +168,46 @@ function Grid() {
     }
   }, [])
 
-  return <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        userSelect: 'none',
+      }}>
+        {/* Wrapper keeps both words on one line; shrinks as a unit only when they no longer fit */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'baseline',
+          whiteSpace: 'nowrap',
+          maxWidth: 'calc(100vw - 48px)',
+          overflow: 'hidden',
+        }}>
+          <span style={{
+            fontFamily: "'Tenor Sans', sans-serif",
+            fontWeight: 400,
+            fontSize: 'min(90px, calc((100vw - 48px) * 0.165))',
+            color: '#ffffff',
+            letterSpacing: '-0.01em',
+            lineHeight: 1,
+          }}>Dirk&nbsp;</span>
+          <span style={{
+            fontFamily: "'Play', sans-serif",
+            fontWeight: 700,
+            fontSize: 'min(90px, calc((100vw - 48px) * 0.165))',
+            color: '#f0b429',
+            letterSpacing: '0.02em',
+            lineHeight: 1,
+          }}>Does</span>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(
